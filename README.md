@@ -38,6 +38,14 @@ See [the kit’s first workflow spec](docs/kit/specs/001-spec-first/spec.md), [p
 | [docs/progress/](docs/progress/) | Monthly history of results, failures and lessons |
 | [docs/decisions/](docs/decisions/) | Decisions, trade-offs and reasons to revisit them |
 
+## Review a feature before push
+
+In the same desktop conversation, ask the coordinator to manage the [pre-push review](docs/pre-push-review.md). For example:
+
+> Finish the active feature locally. Have QA verify it and a fresh reviewer inspect the entire change. Correct blocking defects, then check every acceptance criterion yourself. Stop before pushing.
+
+To authorize publication, name the feature, repository and branch and make the push conditional on passing those checks. If the client cannot provide independent review, the work stays local. This workflow needs no user-operated CLI, separate chat or API key. It guides agents and does not install a Git hook.
+
 ## Resume in another session
 
 Open the same branch and revision. Transfer any local work separately. GitHub cannot restore uncommitted changes. If your client does not load the instructions automatically, start with this prompt.
@@ -61,6 +69,6 @@ npm --prefix tools/kit ci
 npm --prefix tools/kit run check
 ```
 
-The full check runs strict type checking, isolated tests and repository validation. To check only the current routing table and required documents after setup, run `npm --prefix tools/kit run validate`. The validator checks that the constitution has content and that the starter plan includes a Constitution Check heading. Reviewers assess the substance of each plan. Validation runs offline and exits with a nonzero status on failure.
+The full check runs strict type checking, isolated tests and repository validation. To check only the current routing table and required documents after setup, run `npm --prefix tools/kit run validate`. The validator checks that the constitution has content and that the starter plan includes a Constitution Check heading. It also checks the review document and its link from AGENTS.md. Reviewers assess the substance of each plan. Validation runs offline and exits with a nonzero status on failure.
 
 To test actual delegation, ask the coordinator to locate the spec template using a read-only agent and report the confirmed profile or fallback. Static checks cannot verify model availability.

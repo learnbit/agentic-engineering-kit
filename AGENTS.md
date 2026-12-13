@@ -79,7 +79,7 @@ Never apply quotas or run through every level automatically.
 | Diagnose ambiguous failures across components | project_qa_high | gpt-6.3-astra | high |
 | Implement concurrency, recovery or cross-component invariants | project_implementer_high | gpt-6.3-astra | high |
 | Critical changes to core behavior or data integrity | project_implementer_xhigh | gpt-6.3-astra | xhigh |
-| Independent critical review | project_reviewer | gpt-6.3-astra | xhigh |
+| Independent feature and critical review | project_reviewer | gpt-6.3-astra | xhigh |
 | Exceptional single algorithmic problem | project_algorithm_max | gpt-6.3-astra | max |
 | Exceptional investigation with independent branches | project_investigation_ultra | gpt-6.3-astra | ultra |
 
@@ -106,7 +106,9 @@ Never apply quotas or run through every level automatically.
   checks. Keep one writer at a time. Finish or stop the previous assignment
   before handing off edits. Preserve unrelated changes. Use isolated QA
   for substantive validation and investigate failures.
-- For critical changes and any implementation by Astra, request a fresh
+- Before every feature push, follow the [pre-push review](docs/pre-push-review.md).
+  Missing independent QA or review blocks publication. Keep the owner in one conversation.
+- For every feature, critical change and any implementation by Astra, request a fresh
   independent project_reviewer with the requirements, diff and test evidence.
   The implementer must not be the reviewer. Recheck fixes and affected
   behavior without repeating cosmetic reviews.

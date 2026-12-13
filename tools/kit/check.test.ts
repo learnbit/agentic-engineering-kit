@@ -9,7 +9,8 @@ const coordinator = 'model = "planner"\nmodel_reasoning_effort = "high"'
 const agent = 'name = "project_qa"\ndeveloper_instructions = "Run tests"\n' + coordinator
 const profile = '.codex/agents/project_qa.toml'
 const row = '| QA | project_qa | planner | high |'
-const table = '| Plan | Coordinator | planner | high |\n' + row
+const reviewLink = '[pre-push review](docs/pre-push-review.md)'
+const table = reviewLink + '\n| Plan | Coordinator | planner | high |\n' + row
 
 function fixture(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), 'kit-'))
@@ -21,7 +22,7 @@ function fixture(t: TestContext) {
   }
   for (const path of ['HANDOFF.md', 'PROJECT.md', 'specs/_template/spec.md',
     'specs/_template/plan.md', 'specs/_template/tasks.md',
-    'docs/progress/_template.md', 'docs/decisions/_template.md']) write(path, '# Test')
+    'docs/pre-push-review.md', 'docs/progress/_template.md', 'docs/decisions/_template.md']) write(path, '# Test')
   write('CONSTITUTION.md', '# Principles')
   write('specs/_template/plan.md', '## Constitution Check')
   write('AGENTS.md', table)
@@ -37,6 +38,8 @@ test('accepts a matching routing table with CRLF', t => {
 })
 
 const cases: [string, string, string, RegExp][] = [
+  ['empty review procedure', 'docs/pre-push-review.md', '  ', /Empty file: docs\/pre-push-review\.md/],
+  ['missing review link', 'AGENTS.md', table.replace(reviewLink, 'docs/pre-push-review.md'), /Missing pre-push review link/],
   ['empty handoff', 'HANDOFF.md', '  ', /Empty file: HANDOFF/],
   ['duplicate role', 'AGENTS.md', table + '\n' + row, /Duplicate role/],
   ['missing route', 'AGENTS.md', table.replace(row, ''), /Missing AGENTS/],

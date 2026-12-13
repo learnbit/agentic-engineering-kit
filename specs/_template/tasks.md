@@ -13,3 +13,7 @@ Replace these examples using [the plan](plan.md). Link each task to [the spec](s
 | T02 | AC2 | Offline completion check | Pending |
 
 Record skipped or failed checks and the next action in HANDOFF.md.
+
+## Before push
+
+Finish the evidence above before freezing the candidate. Follow `docs/pre-push-review.md` from the repository root. Report the final verdict and exact revision in the coordinator conversation so the reviewed files stay unchanged.

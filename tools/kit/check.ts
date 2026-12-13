@@ -4,7 +4,7 @@ import { parse } from 'smol-toml'
 
 const requiredDocs = [
   'CONSTITUTION.md', 'HANDOFF.md', 'PROJECT.md', 'specs/_template/spec.md',
-  'specs/_template/tasks.md',
+  'specs/_template/tasks.md', 'docs/pre-push-review.md',
   'docs/progress/_template.md', 'docs/decisions/_template.md',
 ]
 
@@ -33,7 +33,11 @@ export function validate(root: string): number {
   if (!/^##[ \t]+Constitution Check[ \t]*$/m.test(plan)) {
     throw new Error('Missing Constitution Check heading in specs/_template/plan.md')
   }
-  const routes = readRoutes(read('AGENTS.md'))
+  const instructions = read('AGENTS.md')
+  if (!/\[[^\]\r\n]+\]\((?:\.\/)?docs\/pre-push-review\.md\)/.test(instructions)) {
+    throw new Error('Missing pre-push review link in AGENTS.md')
+  }
+  const routes = readRoutes(instructions)
 
   function checkProfile(path: string, name: string) {
     const text = read(path)
