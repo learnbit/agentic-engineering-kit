@@ -11,4 +11,6 @@ Record the stack, data boundaries and environment restrictions here.
 
 ## Local setup and validation
 Add verified install, run, test, lint and type-check commands as available.
-The workflow check is python3 scripts/check.py with Python 3.11 or later.
+
+The optional kit validator uses Node.js 24.2+ independently of the application stack.
+Run `npm --prefix tools/kit ci` once, then `npm --prefix tools/kit run check` from the repository root.

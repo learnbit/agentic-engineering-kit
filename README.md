@@ -36,10 +36,15 @@ Open the same branch and revision. Transfer any local work separately. GitHub ca
 
 ## Verify the configuration
 
-With Python 3.11 or later, run the following from the repository root.
+The TypeScript validator lives in [tools/kit/](tools/kit/). Its dependencies stay separate from your application's package files. Reading the workflow and using the Markdown templates requires no Node.js installation.
+
+Use Node.js 24.2+ and npm. From the repository root, install the locked dependencies once and run the full check.
 
 ```sh
-python3 scripts/check.py
+npm --prefix tools/kit ci
+npm --prefix tools/kit run check
 ```
 
-The check compares the routing table with the TOML profiles and verifies that the core workflow files exist. It runs offline. To test actual delegation, ask the coordinator to locate the spec template using a read-only agent and report the confirmed profile or fallback.
+The full check runs strict type checking, isolated tests and repository validation. To check only the current routing table and required documents after setup, run `npm --prefix tools/kit run validate`. Validation runs offline and exits with a nonzero status on failure.
+
+To test actual delegation, ask the coordinator to locate the spec template using a read-only agent and report the confirmed profile or fallback. Static checks cannot verify model availability.
