@@ -1,10 +1,13 @@
 # Project brief
 
 ## Problem and users
-Pending owner brief.
+Who is the first user? What should they be able to do?
 
 ## Goals and exclusions
-Pending scope.
+Describe the first useful outcome and list what can wait.
+
+## First product spec
+Link specs/001-short-name/spec.md once the brief is understood.
 
 ## Architecture and constraints
 Record the stack, data boundaries and environment restrictions here.

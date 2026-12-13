@@ -6,5 +6,5 @@
 - Completed — Workflow scaffold only
 - Evidence — No application tests run
 - Open questions — Project scope, constraints and acceptance criteria
-- Next step — Read PROJECT.md and use the owner's brief to define the first feature.
+- Next step — Capture the brief in PROJECT.md. Copy specs/_template to specs/001-short-name and write spec.md, plan.md and tasks.md before coding.
 - Related records — docs/progress/ and docs/decisions/

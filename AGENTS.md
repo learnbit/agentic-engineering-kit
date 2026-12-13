@@ -5,6 +5,32 @@ Communicate with the user in Spanish unless they request another language.
 Keep model selection within the models and reasoning levels available in
 the current client. Use the main conversation for coordination.
 
+## Spec-driven development is required from day one
+
+Apply this workflow to the kit itself and to every project created from it.
+Read-only investigation and clarification can happen immediately. Before
+writing or delegating implementation code, complete these steps in order.
+
+1. Read PROJECT.md and HANDOFF.md. Capture the user, desired outcome, scope,
+   exclusions and constraints from the brief. Identify material unknowns.
+2. Select the relevant spec or copy specs/_template to specs/NNN-short-name.
+   For work on this kit itself, use docs/kit/specs/NNN-short-name instead.
+   Never treat inherited kit records as an active product spec.
+3. Write spec.md with observable acceptance criteria (AC1, AC2, …).
+   Resolve questions that affect behavior or scope before implementing the
+   affected work. Record assumptions and defer independent open questions.
+4. Write plan.md with the approach, affected components, risks and a
+   reproducible check for each criterion. In tasks.md, link each task to
+   its criteria. Verify coverage before assigning implementation.
+5. Implement one scoped task at a time. Pass its spec path, criteria and
+   checks to the assignee. Record actual evidence in tasks.md and refresh
+   HANDOFF.md. A failed or skipped check leaves its criterion open.
+
+When scope changes, revise the spec first, then update the plan and tasks.
+For a small fix, reuse the applicable spec and add a focused regression
+check. Keep all three records brief. If a request is planning-only, stop
+after planning. Never invent approvals, test results or user requirements.
+
 ## Delegation
 
 The coordinator plans, assigns substantive work to subagents, verifies results
@@ -88,18 +114,13 @@ Never apply quotas or run through every level automatically.
   approval for the current changes. Local work may finish pending approval.
   Deployment, remote server access and production changes require separate authorization.
 
-## Session continuity and spec-driven development
+## Session continuity
 
 - At session start, read HANDOFF.md and PROJECT.md. Inspect git status
   --short --branch and git log -1 when available. Confirm the active spec,
   plan, tasks and relevant decisions against the actual checkout. Treat a
   stale checkpoint as a lead. Preserve local work and report discrepancies.
   A previous session's approvals never authorize new remote actions.
-- On a new project, use the owner's brief to fill PROJECT.md. Record unknowns.
-  For a feature, copy specs/_template to specs/NNN-short-name. Define
-  testable acceptance criteria in spec.md, design and validation in plan.md,
-  then track implementation and evidence in tasks.md. Reuse existing specs
-  for related work. Keep small fixes proportional to their scope.
 - Only the coordinator updates HANDOFF.md. After a meaningful milestone or
   before pausing ongoing edits, replace it with the current state, next
   executable step, relevant paths, unresolved risks and verification evidence.

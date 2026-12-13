@@ -1,6 +1,20 @@
 # Agentic Engineering Kit
 
-Start a project with a written specification, assign work by difficulty and leave a verified checkpoint for the next session. The workflow uses Markdown and Git. The included Codex configuration adds 16 agent profiles.
+Agentic Engineering Kit is an opinionated starter for **Spec-Driven Development (SDD)**. Every project begins with a written definition of success. The same rule applies to changes to the kit itself.
+
+## How work moves from an idea to verified code
+
+| Step | Record | Question to answer |
+| --- | --- | --- |
+| 1. Define the problem | [PROJECT.md](PROJECT.md) | Who needs this, and what is out of scope? |
+| 2. Specify | [spec.md](specs/_template/spec.md) | What behavior will we observe when it works? |
+| 3. Plan | [plan.md](specs/_template/plan.md) | How will we implement and verify each criterion? |
+| 4. Break down the work | [tasks.md](specs/_template/tasks.md) | Which task covers each criterion? |
+| 5. Implement and verify | [HANDOFF.md](HANDOFF.md) | What passed, what remains open and where should the next session start? |
+
+Write the spec, plan and tasks before implementation. If the scope changes, update them in that order before changing behavior. A small fix can reuse an existing spec with a regression check.
+
+See [the kit’s first workflow spec](docs/kit/specs/001-spec-first/spec.md), [plan](docs/kit/specs/001-spec-first/plan.md) and [tasks](docs/kit/specs/001-spec-first/tasks.md). These are kit records. Your first product spec starts in `specs/001-short-name/`.
 
 ## Start a project
 
@@ -8,7 +22,7 @@ Start a project with a written specification, assign work by difficulty and leav
 2. Review [the agent instructions](AGENTS.md) and [the Codex settings](.codex/config.toml) before enabling them. The default conversation language is Spanish. Project documentation is in English.
 3. Open the new checkout in your coding assistant and give it a brief. For example:
 
-   > Read AGENTS.md and HANDOFF.md. We need an offline task list. Users must be able to add and complete tasks without a connection. Draft the first spec, plan and acceptance checks. Leave synchronization out of scope.
+   > Read AGENTS.md and HANDOFF.md. We need an offline task list. Users must be able to add and complete tasks without a connection. Fill PROJECT.md and draft spec.md, plan.md and tasks.md in specs/001-offline-tasks/. Stop before coding. Leave synchronization out of scope.
 
 4. Review the proposed acceptance criteria. After implementation, check the evidence and next action in [HANDOFF.md](HANDOFF.md). Replace this README with your product overview when ready.
 

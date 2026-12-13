@@ -1,10 +1,15 @@
 # Implementation plan
 
-## Affected components and contracts
+Replace this example with a plan for the criteria in [spec.md](spec.md).
 
-## Approach and alternatives
+## Approach and affected components
+Use the app's local store for task titles and completion state. Load saved tasks when the list opens.
 
-## Risks, rollout and recovery
+## Risks and recovery
+A write can fail. Decide how to report a failed save and preserve unsaved input before implementing persistence.
 
-## Validation
-Map each acceptance criterion to a reproducible check and expected result.
+## Verification
+| Criterion | Reproducible check | Expected result |
+| --- | --- | --- |
+| AC1 | Disconnect, add “Buy milk”, close the app and reopen it offline. | “Buy milk” appears once. |
+| AC2 | Mark “Buy milk” complete offline, close and reopen. | The task remains complete. |

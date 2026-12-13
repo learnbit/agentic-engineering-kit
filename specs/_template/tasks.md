@@ -1,8 +1,15 @@
 # Tasks
 
-- [ ] T01 Define a reproducible check for AC1.
-- [ ] T02 Implement AC1 and cover AC2.
-- [ ] T03 Run checks and record actual results, skips and evidence.
-- [ ] T04 Resolve review findings and refresh the checkpoint.
+Replace these examples using [the plan](plan.md). Link each task to [the spec](spec.md). Check a task only after its expected behavior has been verified.
 
-Adapt the tasks to this feature. Mark completion only with evidence.
+- [ ] T01 (AC1) Implement offline creation and test reopening the list.
+- [ ] T02 (AC2) Persist completion and test reopening a completed task.
+
+## Evidence
+
+| Task | Criterion | Check or command | Actual result and evidence |
+| --- | --- | --- | --- |
+| T01 | AC1 | Offline creation check | Pending |
+| T02 | AC2 | Offline completion check | Pending |
+
+Record skipped or failed checks and the next action in HANDOFF.md.
