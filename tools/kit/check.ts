@@ -3,8 +3,8 @@ import { join, resolve } from 'node:path'
 import { parse } from 'smol-toml'
 
 const requiredDocs = [
-  'HANDOFF.md', 'PROJECT.md', 'specs/_template/spec.md',
-  'specs/_template/plan.md', 'specs/_template/tasks.md',
+  'CONSTITUTION.md', 'HANDOFF.md', 'PROJECT.md', 'specs/_template/spec.md',
+  'specs/_template/tasks.md',
   'docs/progress/_template.md', 'docs/decisions/_template.md',
 ]
 
@@ -29,6 +29,10 @@ export function validate(root: string): number {
     return text
   }
   requiredDocs.forEach(read)
+  const plan = read('specs/_template/plan.md')
+  if (!/^##[ \t]+Constitution Check[ \t]*$/m.test(plan)) {
+    throw new Error('Missing Constitution Check heading in specs/_template/plan.md')
+  }
   const routes = readRoutes(read('AGENTS.md'))
 
   function checkProfile(path: string, name: string) {

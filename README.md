@@ -2,6 +2,8 @@
 
 Agentic Engineering Kit is an opinionated starter for **Spec-Driven Development (SDD)**. Every project begins with a written definition of success. The same rule applies to changes to the kit itself.
 
+Start with the [project constitution](CONSTITUTION.md). It defines ten principles and how to amend them. Each new or revised plan includes a **Constitution Check** explaining how its design applies those principles.
+
 ## How work moves from an idea to verified code
 
 | Step | Record | Question to answer |
@@ -22,7 +24,7 @@ See [the kit’s first workflow spec](docs/kit/specs/001-spec-first/spec.md), [p
 2. Review [the agent instructions](AGENTS.md) and [the Codex settings](.codex/config.toml) before enabling them. The default conversation language is Spanish. Project documentation is in English.
 3. Open the new checkout in your coding assistant and give it a brief. For example:
 
-   > Read AGENTS.md and HANDOFF.md. We need an offline task list. Users must be able to add and complete tasks without a connection. Fill PROJECT.md and draft spec.md, plan.md and tasks.md in specs/001-offline-tasks/. Stop before coding. Leave synchronization out of scope.
+   > Read CONSTITUTION.md, AGENTS.md and HANDOFF.md. We need an offline task list. Users must be able to add and complete tasks without a connection. Fill PROJECT.md and draft spec.md, plan.md and tasks.md in specs/001-offline-tasks/. Stop before coding. Leave synchronization out of scope.
 
 4. Review the proposed acceptance criteria. After implementation, check the evidence and next action in [HANDOFF.md](HANDOFF.md). Replace this README with your product overview when ready.
 
@@ -40,7 +42,7 @@ See [the kit’s first workflow spec](docs/kit/specs/001-spec-first/spec.md), [p
 
 Open the same branch and revision. Transfer any local work separately. GitHub cannot restore uncommitted changes. If your client does not load the instructions automatically, start with this prompt.
 
-> Read AGENTS.md, PROJECT.md and HANDOFF.md. Compare the checkpoint with Git and the active spec. Tell me what is verified, what is missing and what you would do next.
+> Read CONSTITUTION.md, AGENTS.md, PROJECT.md and HANDOFF.md. Compare the checkpoint with Git and the active spec. Tell me what is verified, what is missing and what you would do next.
 
 ## Model selection
 
@@ -59,6 +61,6 @@ npm --prefix tools/kit ci
 npm --prefix tools/kit run check
 ```
 
-The full check runs strict type checking, isolated tests and repository validation. To check only the current routing table and required documents after setup, run `npm --prefix tools/kit run validate`. Validation runs offline and exits with a nonzero status on failure.
+The full check runs strict type checking, isolated tests and repository validation. To check only the current routing table and required documents after setup, run `npm --prefix tools/kit run validate`. The validator checks that the constitution has content and that the starter plan includes a Constitution Check heading. Reviewers assess the substance of each plan. Validation runs offline and exits with a nonzero status on failure.
 
 To test actual delegation, ask the coordinator to locate the spec template using a read-only agent and report the confirmed profile or fallback. Static checks cannot verify model availability.

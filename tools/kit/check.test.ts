@@ -22,6 +22,8 @@ function fixture(t: TestContext) {
   for (const path of ['HANDOFF.md', 'PROJECT.md', 'specs/_template/spec.md',
     'specs/_template/plan.md', 'specs/_template/tasks.md',
     'docs/progress/_template.md', 'docs/decisions/_template.md']) write(path, '# Test')
+  write('CONSTITUTION.md', '# Principles')
+  write('specs/_template/plan.md', '## Constitution Check')
   write('AGENTS.md', table)
   write('.codex/config.toml', coordinator)
   write(profile, agent)
@@ -52,3 +54,21 @@ for (const [name, path, content, expected] of cases) {
     assert.throws(() => validate(root), expected)
   })
 }
+
+test('rejects a missing constitution', t => {
+  const { root } = fixture(t)
+  rmSync(join(root, 'CONSTITUTION.md'))
+  assert.throws(() => validate(root), /CONSTITUTION\.md/)
+})
+
+test('rejects an empty constitution', t => {
+  const { root, write } = fixture(t)
+  write('CONSTITUTION.md', '   ')
+  assert.throws(() => validate(root), /Empty file: CONSTITUTION\.md/)
+})
+
+test('requires the Constitution Check heading in the starter plan', t => {
+  const { root, write } = fixture(t)
+  write('specs/_template/plan.md', 'Mention Constitution Check in prose.')
+  assert.throws(() => validate(root), /Missing Constitution Check/)
+})

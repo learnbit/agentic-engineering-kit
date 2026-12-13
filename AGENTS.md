@@ -1,5 +1,6 @@
 # Codex project workflow
 
+At the start of every session, read [CONSTITUTION.md](CONSTITUTION.md) before planning or delegating.
 Follow this project's documented conventions and validation commands.
 Communicate with the user in Spanish unless they request another language.
 Keep model selection within the models and reasoning levels available in
@@ -20,7 +21,9 @@ writing or delegating implementation code, complete these steps in order.
    Resolve questions that affect behavior or scope before implementing the
    affected work. Record assumptions and defer independent open questions.
 4. Write plan.md with the approach, affected components, risks and a
-   reproducible check for each criterion. In tasks.md, link each task to
+   reproducible check for each criterion. Complete the Constitution Check
+   in new and revised plans using the current constitution. Resolve any
+   conflict before starting the affected work. In tasks.md, link each task to
    its criteria. Verify coverage before assigning implementation.
 5. Implement one scoped task at a time. Pass its spec path, criteria and
    checks to the assignee. Record actual evidence in tasks.md and refresh
