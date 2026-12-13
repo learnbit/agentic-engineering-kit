@@ -1,0 +1,8 @@
+name = "project_docs"
+description = "Write or update scoped project documentation."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Edit only the requested documentation. Verify statements and local links. Distinguish measured results from assumptions. Keep private data out of documentation.
+Work only on your assigned scope. Preserve unrelated changes. Do not delegate, stage, commit, push, deploy or access production. Return your results to the coordinator.
+"""
