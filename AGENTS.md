@@ -34,6 +34,16 @@ For a small fix, reuse the applicable spec and add a focused regression
 check. Keep all three records brief. If a request is planning-only, stop
 after planning. Never invent approvals, test results or user requirements.
 
+## Feature-first delivery and scope control
+
+- Deliver the smallest safe, usable end-to-end slice of the approved feature first. Before implementation, identify the primary scenario, acceptance criteria, required failure paths, and the explicit exclusions. Do not expand scope because a possible edge case was discovered.
+- Implement the primary scenario with focused automated tests, essential validation and useful, sanitized logs or diagnostics at relevant boundaries. Reuse existing instrumentation; do not build a new observability or infrastructure layer unless required.
+- Fix a finding now only if it blocks an agreed criterion or required check, causes a relevant regression, or presents a concrete security, privacy, data integrity, or harmful side-effect risk for the candidate. Document the evidence and affected criterion or invariant. Required safety and release gates are never optional.
+- Defer everything else: speculative business rules, rare non-blocking edge cases, unrelated bugs, refactors, performance tuning, and infrastructure hardening not required by the current slice. Record a brief description, evidence/trigger, impact, and suggested follow-up in existing task or handoff records; do not implement it without an approved scope change.
+- After one focused diagnostic pass, reassess against the criteria before continuing. If the finding is non-blocking, record it and return to the feature. If a material blocker needs new scope or an owner decision, contain the affected path, report the decision needed, and continue independent in-scope work. Never invent business rules or disable required protections to make a test pass.
+- Distinguish verified local/fixture functionality from live integration and production readiness. An external dependency may block live activation without blocking a separately specified offline slice. Mark unverified criteria open, keep unsafe actions disabled, and request separate approval for live work.
+- Stop implementation when the agreed criteria and required checks are satisfied and no blocking finding remains. Report what works, evidence, deferred items and the next action; do not seek additional edge cases or start a new hardening cycle. The same scope and stopping rule applies to QA, review, and corrections; required independent review and publication approvals remain unchanged.
+
 ## Delegation
 
 The coordinator plans, assigns substantive work to subagents, verifies results

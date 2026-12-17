@@ -23,7 +23,7 @@ Then give a fresh read-only reviewer the same candidate and base, complete diff,
 | INCOMPLETE | Complete missing behavior or required checks. |
 | BLOCKED | Stop and report the dependency, unavailable capability or decision needed. |
 
-Treat P0/P1 findings and any unmet criterion as blocking. Assess P2 against the specification. Record cosmetic suggestions without requiring a correction round. Ambiguous or missing verdicts never authorize publication.
+Treat evidenced P0/P1 findings affecting the candidate and any unmet agreed criterion or required check as blocking. Assess P2 against the specification and concrete regression, safety, privacy or data integrity impact. Do not add requirements or block acceptance on speculative, non-blocking edge cases, unrelated infrastructure or cosmetic preferences; record them as deferred follow-ups without a correction round. Escalate material risks outside the candidate without broadening the implementation. Keep local acceptance distinct from live/release gates; never waive a required check or approval. Ambiguous or missing verdicts never authorize publication.
 
 ## 3. Correct and recheck
 

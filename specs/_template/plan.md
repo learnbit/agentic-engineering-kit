@@ -19,6 +19,15 @@ Use the app's local store for task titles and completion state. Load saved tasks
 ## Risks and recovery
 A write can fail. Decide how to report a failed save and preserve unsaved input before implementing persistence.
 
+## Delivery sequence
+
+Implement a smallest safe end-to-end slice first, with focused tests and
+sanitized logs or diagnostics using existing mechanisms. Identify only the
+infrastructure and failure handling needed for the agreed criteria and safety
+invariants. Time-box investigations by reassessing after a focused pass; defer
+non-blocking findings instead of expanding the plan. Keep live/release gates
+separate from local functionality checks.
+
 ## Verification
 | Criterion | Reproducible check | Expected result |
 | --- | --- | --- |

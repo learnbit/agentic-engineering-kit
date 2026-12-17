@@ -14,6 +14,13 @@ Replace these examples using [the plan](plan.md). Link each task to [the spec](s
 
 Record skipped or failed checks and the next action in HANDOFF.md.
 
+## Deferred findings
+
+Record non-blocking findings briefly: description, evidence/trigger, impact and
+proposed follow-up. They do not become implementation tasks or block acceptance
+without an approved scope change. Keep required criteria and safety gates open
+until verified; stop when the agreed slice and required checks are complete.
+
 ## Before push
 
 Finish the evidence above before freezing the candidate. Follow `docs/pre-push-review.md` from the repository root. Report the final verdict and exact revision in the coordinator conversation so the reviewed files stay unchanged.
